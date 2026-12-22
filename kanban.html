@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração do Kanban de projetos | Letícia Castro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Layout: resumo no topo (KPIs + linha do tempo das sprints), pilares no meio, Kanban embaixo. */
+:root{
+  --bg:#f6f6f6; --surface:#ffffff; --ink:#262626; --muted:#666666; --line:#dedede; --accent:#4a4a4a;
+  --amb:#262626; --gov:#777777; --soc:#b0b0b0; --prep:#cfcfcf; --geral:#959595;
+  --ok:#262626; --warn:#555555; --bad:#262626;
+  --ok-bg:#e4e4e4; --bad-bg:#e4e4e4; --warn-bg:#efefef; --chip:#ececec;
+  --display:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 20px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:26px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sub{color:var(--muted);margin-top:4px}
+.save{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.save.ok .dot{background:var(--ok)} .save.busy .dot{background:var(--warn)} .save.err .dot{background:var(--bad)}
+
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.1}
+.kpi .n{font-size:12px;color:var(--muted)}
+.kpi.alert .v{color:var(--bad)}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+
+.timeline{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.sp{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 10px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px;min-width:0}
+.sp:hover{border-color:var(--accent)}
+.sp:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,.chipbtn:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sp .nm{font-weight:600}
+.sp .dt{font-size:12px;color:var(--muted)}
+.sp .mt{font-size:12px}
+.sp.cur{border:2px solid var(--accent);padding:9px 9px 11px}
+.sp.sel{background:var(--chip)}
+.sp.past .nm::after{content:" ✓";color:var(--ok)}
+
+.pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pil{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;border-top:4px solid var(--c)}
+.pil .hd{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pil h3{font-size:18px}
+.pil .subt{font-size:12px;color:var(--muted)}
+.pill{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--chip);color:var(--muted)}
+.pill.go{background:var(--warn-bg);color:var(--warn)} .pill.ok{background:var(--ok-bg);color:var(--ok)}
+.stages{display:flex;flex-direction:column;gap:7px}
+.stg{display:grid;grid-template-columns:104px minmax(0,1fr) 92px;gap:8px;align-items:center;font-size:12px}
+.stg .bar i{background:var(--c)}
+.stg .cnt{white-space:nowrap;text-align:right;color:var(--muted)}
+.stg input,.tot input{width:56px;font:inherit;font-size:12px;padding:2px 4px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);text-align:right}
+.tot{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;gap:8px;align-items:center}
+
+.kb-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.chipbtn{font:inherit;font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chipbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.col{background:var(--chip);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:140px;border-top:3px solid var(--cc)}
+.col.over{outline:2px dashed var(--accent);outline-offset:-4px}
+.col .ch{display:flex;justify-content:space-between;font-weight:600;font-size:13px;padding:2px 4px 4px}
+.col .ch span{color:var(--muted);font-weight:500}
+.card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--c);border-radius:6px;padding:9px 10px;display:flex;flex-direction:column;gap:6px}
+.card[draggable="true"]{cursor:grab}
+.card.drag{opacity:.45}
+.card .tt{font-weight:500;line-height:1.35}
+.card .mm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:var(--muted)}
+.tag{font-size:11px;font-weight:600;color:var(--ink)}
+.late{font-size:11px;font-weight:600;color:var(--bad);background:var(--bad-bg);padding:1px 7px;border-radius:999px}
+.card select{font-size:12px;padding:3px 6px}
+.empty{font-size:12px;color:var(--muted);padding:8px 4px}
+.note{font-size:12px;color:var(--muted)}
+.ro .edit-only{display:none}
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline{grid-template-columns:repeat(4,minmax(0,1fr))}.pilares,.board{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.kpis,.pilares,.board{grid-template-columns:1fr}.timeline{grid-template-columns:1fr 1fr}.wrap{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div style="background:#262626;color:#fff;font-size:13px"><div style="max-width:1280px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between"><a href="index.html#kanban" style="color:#fff">Voltar ao site</a><span>Demonstração com dados fictícios</span></div></div>
+<div id="app"></div>
+<script>
+(function(){
+  // Projeto fictício. As datas acompanham o dia da visita: a Sprint 3 é sempre a atual.
+  var now=new Date(); now.setHours(0,0,0,0);
+  var base=new Date(now); base.setDate(now.getDate()-((now.getDay()+6)%7)-28);
+  function iso(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2);}
+  function day(n){var x=new Date(base); x.setDate(base.getDate()+n); return iso(x);}
+  var ontem=new Date(now); ontem.setDate(now.getDate()-1);
+  var state={updated:null,dados:{amb:{total:80,org:80,hom:80,calc:80,ora:64},gov:{total:80,org:48,hom:20,calc:0,ora:0},soc:{total:80,org:0,hom:0,calc:0,ora:0}},
+    tasks:[[1, "prep", "Levantar os dados e classificar por frente", 0, 2, "done"],
+      [1, "prep", "Definir padrões e dicionário de dados", 2, 7, "done"],
+      [1, "prep", "Preparar o ambiente do painel", 8, 11, "done"],
+      [2, "amb", "Organizar os dados de clientes", 14, 16, "done"],
+      [2, "amb", "Validar os dados com a área responsável", 17, 21, "done"],
+      [2, "amb", "Calcular os indicadores de clientes", 22, 25, "done"],
+      [3, "amb", "Montar a tela de clientes", 28, 28, "done"],
+      [3, "amb", "Testar e liberar a tela de clientes", 31, 37, "doing", 1],
+      [3, "gov", "Organizar os dados de operações", 30, 36, "doing"],
+      [3, "gov", "Receber a base do fornecedor", "L", "L", "blocked"],
+      [3, "geral", "Preparar a apresentação da entrega", 38, 39, "todo"],
+      [4, "gov", "Validar os dados de operações", 42, 44, "todo"],
+      [4, "gov", "Calcular os indicadores de operações", 45, 49, "todo"],
+      [4, "gov", "Testar e liberar a tela de operações", 50, 53, "todo", 1],
+      [5, "soc", "Organizar os dados de pessoas", 56, 58, "todo"],
+      [5, "soc", "Calcular os indicadores de pessoas", 59, 63, "todo"],
+      [5, "soc", "Testar e liberar a tela de pessoas", 64, 67, "todo", 1],
+      [6, "geral", "Ajustar os pontos levantados nos testes", 70, 75, "todo"],
+      [6, "geral", "Validar a versão completa", 77, 81, "todo"],
+      [7, "geral", "Documentar e publicar", 84, 88, "todo"],
+      [7, "geral", "Treinar as áreas", 91, 95, "todo"]].map(function(t,i){return {id:'t'+i,s:t[0],p:t[1],t:t[2],a:t[3]==='L'?iso(ontem):day(t[3]),b:t[4]==='L'?iso(ontem):day(t[4]),st:t[5],rel:t[6]};})};
+  var SPRINTS=["Preparação completa","Indicadores de clientes prontos","Tela de clientes liberada","Tela de operações liberada","Tela de pessoas liberada","Versão completa","Entrega final"]
+    .map(function(m,i){return {n:i+1,nm:i<6?"Sprint "+(i+1):"Fechamento",a:day(14*i),r:day(14*i+11),mt:m};});
+  var PIL = {
+    prep:{nm:"Preparação",c:"var(--prep)"},
+    amb:{nm:"Clientes",c:"var(--amb)",sub:"Satisfação, atendimento e retenção",rel:day(39)},
+    gov:{nm:"Operações",c:"var(--gov)",sub:"Prazos, qualidade e custos",rel:day(53)},
+    soc:{nm:"Pessoas",c:"var(--soc)",sub:"Equipe, capacitação e clima",rel:day(67)},
+    geral:{nm:"Geral",c:"var(--geral)"}
+  };
+  var COLS = [
+    {k:"todo",nm:"A fazer",c:"var(--prep)"},
+    {k:"doing",nm:"Em andamento",c:"var(--accent)"},
+    {k:"blocked",nm:"Bloqueado",c:"var(--bad)"},
+    {k:"done",nm:"Concluído",c:"var(--ok)"}
+  ];
+  var STAGES = [["org","Organizados"],["hom","Validados"],["calc","Calculados"],["ora","Publicados"]];
+
+  function d(s){var p=s.split('-');return new Date(+p[0],+p[1]-1,+p[2]);}
+  var today = new Date(); today.setHours(0,0,0,0);
+  function fmt(s){var x=d(s);return ('0'+x.getDate()).slice(-2)+'/'+('0'+(x.getMonth()+1)).slice(-2);}
+  function fmtY(s){return fmt(s)+'/'+d(s).getFullYear();}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function isLate(t){return t.st!=="done" && d(t.b)<today;}
+  function curSprint(){for(var i=0;i<SPRINTS.length;i++){if(d(SPRINTS[i].r)>=today)return SPRINTS[i];}return SPRINTS[SPRINTS.length-1];}
+  function pct(a,b){return b?Math.round(100*a/b):0;}
+
+  var ui = {sprint:"cur", pil:"all"};
+  try{var saved=JSON.parse(localStorage.getItem('demo-kanban-ui')||'null');if(saved)ui=saved;}catch(e){}
+  function saveUi(){try{localStorage.setItem('demo-kanban-ui',JSON.stringify(ui));}catch(e){}}
+
+  var canEdit = true;
+
+  var app = document.getElementById('app');
+
+  function render(){
+    var cur = curSprint();
+    var tasks = state.tasks;
+    var done = tasks.filter(function(t){return t.st==="done";}).length;
+    var late = tasks.filter(isLate).length;
+    var dTot=0,dOra=0;["amb","gov","soc"].forEach(function(k){dTot+=+state.dados[k].total||0;dOra+=+state.dados[k].ora||0;});
+    var days = Math.round((d(cur.r)-today)/86400000);
+    var h = '';
+    h += '<header class="top"><div><h1>Implantação de painel de indicadores</h1><div class="sub">Projeto fictício · 6 sprints de duas semanas · entrega em '+fmtY(SPRINTS[6].r)+'</div></div></header>';
+
+    h += '<section class="kpis" aria-label="Resumo">';
+    h += kpi("Sprint atual", cur.nm, cur.mt);
+    h += kpi("Próxima entrega", fmtY(cur.r), days<=0?"hoje":"em "+days+" dia"+(days>1?"s":""));
+    h += kpi("Tarefas concluídas", done+" de "+tasks.length, '<div class="bar"><i style="width:'+pct(done,tasks.length)+'%"></i></div>');
+    h += kpi("Tarefas atrasadas", String(late), late?(late===1?"precisa de atenção":"precisam de atenção"):"tudo no prazo", late?"alert":"");
+    h += kpi("Dados publicados", dOra+" de "+dTot, '<div class="bar"><i style="width:'+pct(dOra,dTot)+'%"></i></div>');
+    h += '</section>';
+
+    h += '<section><h2 style="margin-bottom:10px">Sprints</h2><div class="timeline">';
+    SPRINTS.forEach(function(s){
+      var st = tasks.filter(function(t){return t.s===s.n;});
+      var sd = st.filter(function(t){return t.st==="done";}).length;
+      var cls = 'sp'+(s.n===cur.n?' cur':'')+(d(s.r)<today?' past':'')+(String(ui.sprint)===String(s.n)?' sel':'');
+      h += '<button class="'+cls+'" data-sp="'+s.n+'" aria-label="Mostrar '+s.nm+' no Kanban"><span class="nm">'+s.nm+'</span><span class="dt">'+fmt(s.a)+' – '+fmt(s.r)+'</span><span class="mt">'+esc(s.mt)+'</span><div class="bar"><i style="width:'+pct(sd,st.length)+'%"></i></div></button>';
+    });
+    h += '</div></section>';
+
+    h += '<section><h2 style="margin-bottom:10px">Frentes</h2><div class="pilares">';
+    ["amb","gov","soc"].forEach(function(k){
+      var P=PIL[k], D=state.dados[k];
+      var pt = tasks.filter(function(t){return t.p===k;});
+      var pd = pt.filter(function(t){return t.st==="done";}).length;
+      var rel = pt.filter(function(t){return t.rel;})[0];
+      var status = rel && rel.st==="done" ? ['ok','Liberado para teste'] : (pt.some(function(t){return t.st!=="todo";}) ? ['go','Em andamento'] : ['','Não iniciado']);
+      h += '<article class="pil" style="--c:'+P.c+'"><div class="hd"><div><h3>'+P.nm+'</h3><div class="subt">'+esc(P.sub)+'</div></div><span class="pill '+status[0]+'">'+status[1]+'</span></div>';
+      h += '<div class="stg"><span>Tarefas</span><div class="bar"><i style="width:'+pct(pd,pt.length)+'%"></i></div><span class="cnt">'+pd+' de '+pt.length+'</span></div>';
+      h += '<div class="stages">';
+      STAGES.forEach(function(sg){
+        var v=+D[sg[0]]||0;
+        h += '<div class="stg"><span>'+sg[1]+'</span><div class="bar"><i style="width:'+pct(v,D.total)+'%"></i></div><span class="cnt">'+
+          (canEdit?'<input type="number" min="0" id="in-'+k+'-'+sg[0]+'" data-k="'+k+'" data-f="'+sg[0]+'" value="'+v+'" aria-label="'+sg[1]+' – '+P.nm+'">':v)+' / '+D.total+'</span></div>';
+      });
+      h += '</div><div class="tot"><span>Liberação para teste: <b>'+fmtY(P.rel)+'</b></span><span>Total de dados: '+
+        (canEdit?'<input type="number" min="0" id="in-'+k+'-total" data-k="'+k+'" data-f="total" value="'+D.total+'" aria-label="Total de dados – '+P.nm+'">':D.total)+'</span></div></article>';
+    });
+    h += '</div>';
+    h += '</section>';
+
+    var selS = ui.sprint==="cur"?cur.n:ui.sprint;
+    var vis = tasks.filter(function(t){return (selS==="all"||t.s===+selS) && (ui.pil==="all"||t.p===ui.pil);});
+    h += '<section><div class="kb-head"><h2>Kanban</h2><div class="filters">';
+    h += '<label for="f-sprint" class="note">Sprint</label><select id="f-sprint"><option value="cur"'+(ui.sprint==="cur"?' selected':'')+'>Atual ('+cur.nm+')</option>';
+    SPRINTS.forEach(function(s){h+='<option value="'+s.n+'"'+(String(ui.sprint)===String(s.n)?' selected':'')+'>'+s.nm+'</option>';});
+    h += '<option value="all"'+(ui.sprint==="all"?' selected':'')+'>Todas</option></select>';
+    [["all","Todos"],["prep","Preparação"],["amb","Clientes"],["gov","Operações"],["soc","Pessoas"],["geral","Geral"]].forEach(function(p){
+      h += '<button class="chipbtn" data-pil="'+p[0]+'" aria-pressed="'+(ui.pil===p[0])+'">'+p[1]+'</button>';
+    });
+    h += '</div></div><div class="board" style="margin-top:12px">';
+    COLS.forEach(function(c){
+      var ct = vis.filter(function(t){return t.st===c.k;});
+      h += '<div class="col" data-col="'+c.k+'" style="--cc:'+c.c+'"><div class="ch">'+c.nm+' <span>'+ct.length+'</span></div>';
+      if(!ct.length) h += '<div class="empty">Nenhuma tarefa</div>';
+      ct.forEach(function(t){
+        var P=PIL[t.p];
+        h += '<div class="card" style="--c:'+P.c+'" data-id="'+t.id+'"'+(canEdit?' draggable="true"':'')+'><div class="tt">'+esc(t.t)+'</div><div class="mm"><span class="tag">'+P.nm+'</span><span>'+SPRINTS[t.s-1].nm+' · '+fmt(t.a)+' – '+fmt(t.b)+'</span>'+(isLate(t)?'<span class="late">Atrasada</span>':'')+'</div>';
+        if(canEdit){
+          h += '<select data-task="'+t.id+'" aria-label="Status de: '+esc(t.t)+'">';
+          COLS.forEach(function(o){h+='<option value="'+o.k+'"'+(o.k===t.st?' selected':'')+'>'+o.nm+'</option>';});
+          h += '</select>';
+        }
+        h += '</div>';
+      });
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '<p class="note" style="margin-top:10px">Arraste os cards entre as colunas ou mude o status no seletor. O painel recalcula na hora. Nada é salvo: ao recarregar, a demonstração volta ao início.</p></section>';
+    app.innerHTML = '<div class="wrap">'+h+'</div>';
+    bind();
+  }
+  function kpi(l,v,n,cls){return '<div class="kpi '+(cls||'')+'"><span class="l">'+l+'</span><span class="v">'+esc(v)+'</span><span class="n">'+n+'</span></div>';}
+
+  function bind(){
+    app.querySelectorAll('[data-sp]').forEach(function(b){b.onclick=function(){ui.sprint=b.getAttribute('data-sp');saveUi();render();};});
+    app.querySelectorAll('[data-pil]').forEach(function(b){b.onclick=function(){ui.pil=b.getAttribute('data-pil');saveUi();render();};});
+    var fs=document.getElementById('f-sprint'); if(fs) fs.onchange=function(){ui.sprint=fs.value;saveUi();render();};
+    if(!canEdit) return;
+    app.querySelectorAll('select[data-task]').forEach(function(s){s.onchange=function(){setStatus(s.getAttribute('data-task'),s.value);};});
+    app.querySelectorAll('input[data-k]').forEach(function(inp){inp.onchange=function(){
+      var k=inp.getAttribute('data-k'),f=inp.getAttribute('data-f'),v=Math.max(0,parseInt(inp.value,10)||0);
+      state.dados[k][f]=v; changed(); var id=inp.id; render(); var n=document.getElementById(id); if(n) n.focus();
+    };});
+    app.querySelectorAll('.card[draggable]').forEach(function(c){
+      c.addEventListener('dragstart',function(e){e.dataTransfer.setData('text/plain',c.getAttribute('data-id'));c.classList.add('drag');});
+      c.addEventListener('dragend',function(){c.classList.remove('drag');});
+    });
+    app.querySelectorAll('.col').forEach(function(col){
+      col.addEventListener('dragover',function(e){e.preventDefault();col.classList.add('over');});
+      col.addEventListener('dragleave',function(){col.classList.remove('over');});
+      col.addEventListener('drop',function(e){e.preventDefault();col.classList.remove('over');setStatus(e.dataTransfer.getData('text/plain'),col.getAttribute('data-col'));});
+    });
+  }
+  function setStatus(id,st){
+    var t=state.tasks.filter(function(x){return x.id===id;})[0]; if(!t||t.st===st) return;
+    t.st=st; changed(); render();
+  }
+  function changed(){}
+
+  render();
+})();
+</script>
+</body>
+</html>
