@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letícia Castro | Ferramentas de gestão com IA</title>
+<meta name="claude:search" content="Site de apresentação de Letícia Castro com duas ferramentas de gestão feitas com IA: uma plataforma de indicadores ESG e uma agenda executiva por prioridades, ambas com demonstração interativa e dados fictícios.">
+<meta name="description" content="Letícia Castro cria ferramentas de gestão com IA: plataforma de indicadores ESG e agenda executiva por prioridades. Teste as demonstrações.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#262626;--soft:#666;--line:#e2e2e2;--fog:#f6f6f6;--mid:#8a8a8a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:300 1rem/1.6 "Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+a{color:var(--ink);text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:300;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.2vw,3.5rem);max-width:20ch}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}
+h3{font-size:1rem;font-weight:500}
+b,strong{font-weight:500}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+nav div{display:flex;flex-wrap:wrap;gap:4px 22px}
+nav a{text-decoration:none;color:var(--soft)}
+nav a:hover{color:var(--ink)}
+header{padding:80px 0 56px}main{margin-top:72px}.demo{margin-top:0}
+header p,.lead{font-size:1.12rem;color:var(--soft);max-width:58ch;margin-top:20px}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;margin:36px 0}
+.cols p{margin:2px 0 22px}
+.flow{list-style:none;margin:0;padding:0}
+.flow li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.flow li:first-child{border-top:1px solid var(--line)}
+.flow span,.soft{color:var(--soft)}
+.btn{display:inline-block;font:inherit;font-weight:400;background:#fff;color:var(--ink);border:1px solid var(--ink);padding:9px 18px;text-decoration:none;cursor:pointer}
+.btn:hover,.btn.on{background:var(--ink);color:#fff}
+.btn.lite{border-color:#c9c9c9}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.job{display:grid;grid-template-columns:190px 1fr;gap:6px 40px;padding:24px 0;border-bottom:1px solid var(--line)}
+.job>span{color:var(--soft)}
+.job ul{margin:8px 0 0;padding-left:1.1em}
+.job li{margin-bottom:4px;max-width:66ch}
+footer{background:var(--fog);padding:64px 0}
+footer p{color:var(--soft);margin:12px 0 24px}
+.shot{display:block;border:1px solid var(--line)}
+img{display:block;width:100%;height:auto}
+.cap,figcaption{color:var(--soft);font-size:.92rem;margin-top:10px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:32px}
+figure{margin:0}figure img{border:1px solid var(--line)}
+/* demonstração */
+.demo{padding:44px 0 80px}
+.note{background:var(--fog);padding:12px 16px;margin:24px 0 32px;font-size:.95rem}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.block{margin-top:44px}
+.block>h3{padding-bottom:10px;border-bottom:1px solid var(--ink)}
+input,select,textarea{font:inherit;color:inherit;background:#fff;border:1px solid #bdbdbd;border-radius:0;padding:7px 9px;width:100%}
+input[type=range]{padding:0;border:0;height:26px;accent-color:#555}
+label{display:block}
+label>span{display:block;font-size:.9rem;color:var(--soft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th{font-weight:400;font-size:.9rem;color:var(--soft);text-align:left}
+th,td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+.n{text-align:right;white-space:nowrap}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:28px}
+.figs div{border-top:1px solid var(--line);padding-top:10px}
+.figs strong{display:block;font-size:1.7rem;font-weight:300;font-variant-numeric:tabular-nums}
+.figs span{color:var(--soft);font-size:.92rem}
+.week{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:12px;margin-top:16px}
+.ev{background:var(--fog);border-left:2px solid var(--mid);padding:8px 10px;margin-top:8px;font-size:.9rem;line-height:1.4}
+.ev.p{background:#fff;border:1px dashed #bdbdbd;border-left:2px solid #bdbdbd}
+.ev span{display:block;color:var(--soft)}
+.bar{height:6px;background:#ebebeb;position:relative;min-width:110px}
+.bar i{position:absolute;inset:0 auto 0 0;background:#6f6f6f;max-width:100%}
+.item{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 10px;cursor:pointer}
+.item:hover,.item.on{background:var(--fog)}
+.item span{display:block;color:var(--soft);font-size:.92rem}
+.st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;border:1px solid #555;margin-right:7px}
+.st.s1::before{background:linear-gradient(90deg,#555 50%,#fff 50%)}
+.st.s2::before{background:#aaa}.st.s3::before{background:#262626}
+.st.s4::before{border-radius:0;background:#fff}
+.panel{border:1px solid var(--line);padding:24px}
+.panel label{margin-top:14px}
+.calc{background:var(--fog);padding:12px 14px;margin:18px 0}
+.msg{min-height:1.6em;margin-top:12px;font-weight:400}
+@media(max-width:760px){header{padding:56px 0}section{padding:52px 0}.cols,.job,.grid2,.duo{grid-template-columns:minmax(0,1fr)}.cols{gap:12px}.figs{grid-template-columns:1fr 1fr}.week{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap"><nav aria-label="Principal"><a href="#inicio" style="color:var(--ink)"><strong>Letícia Castro</strong></a><div><a href="#esg">Plataforma ESG</a><a href="#agenda">Agenda executiva</a><a href="#trajetoria">Experiência</a><a href="#contato">Contato</a></div></nav></div>
+
+<div id="home">
+<div class="wrap"><header id="inicio"><h1>Transformo processos manuais em ferramentas de gestão com IA</h1>
+<p>Sou especialista em estratégia, governança e indicadores. Crio soluções que organizam os dados, conectam a rotina às prioridades e dão às lideranças uma base clara para decidir.</p>
+<div class="btns" style="margin-top:32px"><a class="btn on" href="plataforma.html">Testar a plataforma ESG</a><a class="btn" href="#demo-agenda">Testar a agenda executiva</a></div></header>
+<a class="shot" href="plataforma.html"><img src="img/plataforma.png" width="1360" height="900" alt="Painel da plataforma ESG com o percentual de preenchimento, a aprovação por área e a fila de revisão"></a>
+<p class="cap">Painel do time ESG, com dados fictícios</p></div>
+<main>
+<section id="esg"><div class="wrap"><h2>Plataforma de gestão de indicadores ESG</h2>
+<p class="lead">Reúne coleta, cálculo, evidências e aprovação em um único fluxo, do dado da área ao relatório de sustentabilidade.</p>
+<div class="cols"><div><h3>O problema que resolve</h3><p>Quando a coleta depende de planilhas, é difícil saber quem informou o dado, de onde ele veio e o que ainda falta.</p><h3>Para quem</h3><p>Times de sustentabilidade que coletam dados de várias áreas e precisam prestar contas com segurança.</p><h3>Alcance</h3><p>Estruturada para mais de 300 indicadores ambientais e sociais, com base em GRI, SASB e GHG Protocol.</p></div>
+<ol class="flow"><li><b>Clareza</b><span>Cada área vê o que precisa informar e até quando</span></li><li><b>Confiança</b><span>Todo dado tem fonte, evidência e histórico</span></li><li><b>Controle</b><span>O time ESG aprova, devolve e acompanha os atrasos</span></li><li><b>Reuso</b><span>Uma única coleta alimenta os painéis GRI e SASB</span></li></ol></div>
+<div class="duo"><figure><img src="img/coleta.png" width="1360" height="900" loading="lazy" alt="Tela da área responsável com a lista de demandas e o formulário do indicador"><figcaption>A área preenche os valores e anexa a evidência</figcaption></figure><figure><img src="img/paineis.png" width="1360" height="900" loading="lazy" alt="Painel que organiza os indicadores por norma GRI, com histórico e status"><figcaption>Os dados aprovados chegam prontos aos painéis</figcaption></figure></div>
+<a class="btn" href="plataforma.html">Abrir a demonstração</a></div></section>
+
+<section id="agenda"><div class="wrap"><h2>Agenda executiva por prioridades</h2>
+<p class="lead">Converte o peso de cada meta em horas na semana e mostra onde a agenda da liderança se afasta da estratégia.</p>
+<div class="cols"><div><h3>O problema que resolve</h3><p>As prioridades estão definidas, mas a semana é ocupada por outros temas. A ferramenta torna essa diferença visível.</p><h3>Para quem</h3><p>Diretores, gerentes executivos e áreas de estratégia que acompanham metas.</p><h3>Aplicação prática</h3><p>Testada com diretores em um piloto de um mês.</p></div>
+<ol class="flow"><li><b>Foco</b><span>Cada tema recebe horas de acordo com seu peso</span></li><li><b>Diagnóstico</b><span>O painel compara horas planejadas e horas-alvo</span></li><li><b>Ajuste</b><span>Pesos, frequência e duração mudam em segundos</span></li><li><b>Rotina</b><span>As prioridades viram uma agenda de segunda a sexta</span></li></ol></div>
+<a class="shot" href="#demo-agenda"><img src="img/agenda.png" width="1100" height="720" loading="lazy" alt="Painel da agenda com horas-alvo, horas planejadas e desvio por tema"></a><p class="cap" style="margin-bottom:28px">Peso, meta e desvio de cada tema, com dados fictícios</p>
+<div class="btns"><a class="btn" href="#demo-agenda">Abrir a demonstração</a><a class="btn lite" href="agenda-modelo.xlsx" download>Baixar a planilha modelo</a></div></div></section>
+
+<section id="trajetoria"><div class="wrap"><h2>Experiência que sustenta as soluções</h2><p class="lead" style="margin-bottom:20px">Desenvolvo ferramentas a partir de problemas que conheço por dentro: planejamento, metas, indicadores e tomada de decisão.</p>
+<div class="job"><span>jun. 2026 – hoje</span><div><h3>Analista Sênior de Sustentabilidade</h3><ul><li>Lidero o desenvolvimento, com IA, da plataforma de indicadores ESG.</li><li>Conduzo o planejamento, a governança e a gestão de resultados da área.</li><li>Facilito com as lideranças a definição de compromissos, metas e iniciativas para 2027.</li></ul></div></div>
+<div class="job"><span>abr. 2025 – jun. 2026</span><div><h3>Analista Sênior de Novos Negócios</h3><ul><li>Planejamento estratégico com as lideranças, usando SWOT, BSC e cenários.</li><li>Desdobramento da estratégia em 7 diretorias, com KPIs, metas compartilhadas e integração ao orçamento.</li></ul></div></div>
+<div class="job"><span>mar. 2024 – mar. 2025</span><div><h3>Analista de Portfólio Pleno, Sem Parar Empresas</h3><ul><li>Planejamento e governança de OKRs com 6 gerentes de negócio e tecnologia.</li><li>Análises para o fórum mensal com VPs e CIO, e gestão do dashboard de KPIs em BI.</li></ul></div></div>
+<div class="job"><span>jan. 2022 – jan. 2024</span><div><h3>Analista Júnior de Relações Institucionais, Endeavor Brasil</h3></div></div>
+<div class="job"><span>Formação</span><div><ul style="margin-top:0"><li>MBA em Value Management Office, PUCPR (em andamento, até set. 2027)</li><li>Formação Executiva em Business Intelligence e Business Analytics, FGV (2024)</li><li>Bacharelado em Administração Pública, Unicamp (2020)</li></ul></div></div></div></section>
+</main></div>
+
+<main id="demo-agenda" class="demo" hidden><div class="wrap"><a href="#agenda">Voltar ao projeto</a>
+<h2 style="margin-top:20px">Agenda executiva por prioridades</h2>
+<p class="note">Dados ilustrativos. Temas, reuniões e horas foram inventados. Mude os pesos, a frequência ou a duração e veja o efeito na semana.</p>
+<div class="grid2"><label><span>Horas disponíveis para temas estratégicos: <b id="ho"></b></span><input type="range" id="hi" min="16" max="40" value="30"></label><label><span>Parte dedicada ao foco prioritário: <b id="fo"></b></span><input type="range" id="fi" min="50" max="100" step="5" value="80"></label></div>
+<div class="figs" id="afig"></div>
+<div class="block"><h3>Peso de cada tema</h3><div class="scroll"><table><thead><tr><th>Tema</th><th>Peso</th><th></th><th class="n">Alvo</th><th class="n">Planejado</th><th class="n">Desvio</th></tr></thead><tbody id="tt"></tbody></table></div>
+<p id="soma" class="msg" aria-live="polite"></p><button class="btn" id="aj">Ajustar reuniões aos pesos</button></div>
+<div class="block"><h3>Reuniões</h3><div class="scroll"><table><thead><tr><th>Reunião</th><th>Tema</th><th>Frequência</th><th>Duração (h)</th><th class="n">Horas/semana</th></tr></thead><tbody id="mt"></tbody></table></div></div>
+<div class="block"><h3>Semana sugerida</h3><div class="week" id="wk"></div><p id="fora" class="msg" aria-live="polite"></p></div>
+<div class="block"><a class="btn lite" href="agenda-modelo.xlsx" download>Baixar a planilha modelo</a></div></div></main>
+
+<footer id="contato"><div class="wrap"><h2>Tem um processo manual que trava a sua gestão?</h2><p>Me conte como ele funciona hoje e eu mostro como pode virar uma ferramenta simples de usar.</p><a class="btn" href="https://www.linkedin.com/in/leticiacastro22">Conversar no LinkedIn</a></div></footer>
+
+<script>
+const $=i=>document.getElementById(i),fmt=(n,d=0)=>n.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* navegação */
+function go(id){
+  const demo=id.startsWith("demo-")&&$(id)?id:"";
+  $("home").hidden=!!demo;$("demo-agenda").hidden=!demo;
+  if(demo||!id)scrollTo(0,0);else $(id)?.scrollIntoView();
+}
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1);try{history.pushState(null,"","#"+id)}catch(_){}go(id)});
+addEventListener("popstate",()=>go(location.hash.slice(1)));
+
+/* agenda */
+const TE=[["Expansão regional",35],["Experiência do cliente",25],["Eficiência operacional",20],["Novos produtos",20],["Cultura e pessoas",null]];
+const M=[["Comitê de expansão",0,1,3,0],["Ponto de controle",0,2,1,1],["Comitê de experiência",1,1,2,1],["Leitura de indicadores",1,1,1.5,3],["Revisão de custos",2,1,2,2],["Acompanhamento de ganhos",2,1,1,4],["Comitê de portfólio",3,1,2.5,2],["Revisão de testes",3,.5,1,4],["Conversas com o time",4,2,1.5,0]];
+TE.forEach((t,i)=>{$("tt").insertAdjacentHTML("beforeend",`<tr><td>${t[0]}</td><td style="min-width:120px">${t[1]===null?'<span class="soft">Foco parcial</span>':`<input type="range" min="0" max="60" step="5" value="${t[1]}" aria-label="Peso de ${t[0]}" data-t="${i}">`}</td><td class="n" id="p${i}"></td><td class="n" id="a${i}"></td><td class="n" id="h${i}"></td><td class="n" id="d${i}"></td></tr>`)});
+M.forEach((m,i)=>{$("mt").insertAdjacentHTML("beforeend",`<tr><td>${m[0]}</td><td class="soft">${TE[m[1]][0]}</td><td><select style="min-width:140px" aria-label="Frequência de ${m[0]}" data-f="${i}">${[[.5,"Quinzenal"],[1,"1x por semana"],[2,"2x por semana"]].map(o=>`<option value="${o[0]}"${o[0]===m[2]?" selected":""}>${o[1]}</option>`).join("")}</select></td><td><input style="width:86px" type="number" min="0.5" max="4" step="0.25" value="${m[3]}" aria-label="Duração de ${m[0]}" data-d="${i}"></td><td class="n" id="w${i}"></td></tr>`)});
+const hm=x=>{const h=Math.floor(x),m=Math.round((x-h)*60);return h+"h"+(m?String(m).padStart(2,"0"):"")};
+const D=["Segunda","Terça","Quarta","Quinta","Sexta"];
+const alvo=i=>{const h=+$("hi").value,f=+$("fi").value/100;return TE[i][1]===null?h*(1-f):h*f*TE[i][1]/100};
+const plan=i=>M.filter(m=>m[1]===i).reduce((s,m)=>s+m[2]*m[3],0);
+const sg=(x,d=1)=>(x>.049?"+":"")+fmt(Math.abs(x)<.05?0:x,d)+" h";
+function calcA(){
+  $("ho").textContent=$("hi").value+" h por semana";$("fo").textContent=$("fi").value+"%";
+  let A=0,P=0;TE.forEach((t,i)=>{const a=alvo(i),p=plan(i);A+=a;P+=p;$("p"+i).textContent=t[1]===null?"":t[1]+"%";$("a"+i).textContent=fmt(a,1)+" h";$("h"+i).textContent=fmt(p,1)+" h";$("d"+i).textContent=sg(p-a)});
+  M.forEach((m,i)=>$("w"+i).textContent=fmt(m[2]*m[3],2)+" h");
+  const s=TE.reduce((x,t)=>x+(t[1]||0),0);$("soma").textContent=s===100?"Soma dos pesos: 100%.":`Soma dos pesos: ${s}%. Ajuste para chegar a 100%.`;
+  $("afig").innerHTML=[[fmt(A,1)+" h","Horas-alvo"],[fmt(P,1)+" h","Horas planejadas"],[sg(P-A),"Desvio total"],[fmt(A?P/A*100:0)+"%","Consumo da meta"]].map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join("");
+  const days=D.map(()=>[]),cur=D.map(()=>[9,14]),out=[];
+  const occ=[];M.forEach(m=>{occ.push([m,m[4]]);if(m[2]===2)occ.push([m,(m[4]+2)%5])});
+  occ.sort((a,b)=>b[0][3]-a[0][3]).forEach(([m,d0])=>{
+    for(let k=0;k<5;k++){const d=(d0+k)%5;for(const t of[0,1]){const b=cur[d][t],e=b+m[3];if(e<=[13,18][t]){days[d].push([b,e,m]);cur[d][t]=e+.25;return}}}
+    out.push(m[0])});
+  days.forEach(x=>x.sort((a,b)=>a[0]-b[0]));$("wk").innerHTML=D.map((n,i)=>`<div><b>${n}</b> <span class="soft">${fmt(days[i].reduce((s,x)=>s+x[1]-x[0],0),1)} h</span>${days[i].map(x=>`<div class="ev${x[2][1]===4?" p":""}"><span>${hm(x[0])} às ${hm(x[1])}</span>${x[2][0]}${x[2][2]===.5?"<span>Quinzenal</span>":""}</div>`).join("")}</div>`).join("");
+  $("fora").textContent=out.length?"Não couberam na semana: "+out.join(", ")+".":"";
+}
+$("hi").oninput=$("fi").oninput=calcA;
+document.querySelectorAll("[data-t]").forEach(n=>n.oninput=()=>{TE[n.dataset.t][1]=+n.value;calcA()});
+document.querySelectorAll("[data-f]").forEach(n=>n.onchange=()=>{M[n.dataset.f][2]=+n.value;calcA()});
+document.querySelectorAll("[data-d]").forEach(n=>{n.oninput=()=>{const x=+n.value;if(x>=.5&&x<=4){M[n.dataset.d][3]=x;calcA()}};n.onchange=()=>n.value=M[n.dataset.d][3]});
+$("aj").onclick=()=>{const k=TE.map((t,i)=>plan(i)?alvo(i)/plan(i):1);M.forEach((m,i)=>{m[3]=Math.min(4,Math.max(.5,Math.round(m[3]*k[m[1]]*4)/4));document.querySelector(`[data-d="${i}"]`).value=m[3]});calcA()};
+calcA();
+go(location.hash.slice(1));
+</script>
+</body>
+</html>
